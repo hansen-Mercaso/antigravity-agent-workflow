@@ -1,0 +1,25 @@
+{
+  "heads-up-observer": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "/usr/bin/python3 ~/.gemini/config/skills/heads-up-observer/scripts/heads_up_observer.py",
+        "timeout": 10
+      }
+    ],
+    "PostInvocation": [
+      {
+        "type": "command",
+        "command": "/usr/bin/python3 ~/.gemini/config/skills/heads-up-observer/scripts/heads_up_observer.py",
+        "timeout": 10
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "/usr/bin/python3 ~/.gemini/config/skills/heads-up-observer/scripts/heads_up_observer.py",
+        "timeout": 10
+      }
+    ]
+  }
+}
