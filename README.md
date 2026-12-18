@@ -8,33 +8,7 @@
 
 ## Architecture / 工作流架构
 
-```mermaid
-flowchart TD
-    U["User Request"] --> LO["Lead Orchestrator (Main Agent)\nOrientation · Rules · Vertical Behavior Slicing"]
-    LO --> SIZE{"Task Sizing"}
-    SIZE -->|Small Task| SPEC["Write Execution Spec\n(Whitelist · Contracts · Targeted Tests)"]
-    SIZE -->|Big Task| MODE{"Active Mode?"}
-    MODE -->|Mode A Default| PLAN["Write plan.md\nPause Once for User Approval"]
-    MODE -->|Mode B On-Demand| PDG["External Single-Seat\nPre-Design Gate (Read-Only)"] --> PLAN
-    PLAN --> SPEC
-
-    SPEC --> WT["Isolated git worktree\nSpec Execution Engine (Codex)"]
-    WT --> ROUTE{"High-Risk Tag?"}
-    ROUTE -->|No| WS["worker.standard"]
-    ROUTE -->|Yes| WF["worker.frontier"]
-    WS -->|2-Strike Failure\nHard Reset + Triage| WF
-
-    WS --> AUDIT["Whitelist Audit + Diff Check"]
-    WF --> AUDIT
-    AUDIT --> QA["Independent QA Verifier\nTargeted --tests + SHA256 Snapshot"]
-    QA --> REV{"Blind Review (Max 2 Rounds)"}
-    REV -->|Mode A / Per-Step| SUB["Zero-Context Read-Only Subagent"]
-    REV -->|Mode B Delivery Gate| EXT["External Single-Seat Review\n(Full-Diff / Scoped Delta)"]
-    SUB -->|Pass| COMMIT["Formal Local Commit\n& Worktree Cleanup"]
-    EXT -->|Pass| COMMIT
-
-    HOOK["Async Sidecar Observer\n(hooks.json · Pre/Post/Stop)"] -.->|Read-Only Digest\nUser-Only Alerts| U
-```
+![Antigravity Agent Workflow Architecture](./assets/architecture.svg)
 
 ---
 
